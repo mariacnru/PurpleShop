@@ -1,16 +1,14 @@
-
-import React, { useContext } from "react";
-import { Link, NavLink } from "react-router";
-import { HiShoppingCart } from "react-icons/hi2";
-import { IoCall } from "react-icons/io5";
-import authContext from "../../../../context/authContext";
+import React, { useContext } from 'react';
+import { Link, NavLink } from 'react-router';
+import { HiShoppingCart } from 'react-icons/hi2';
+import { IoCall } from 'react-icons/io5';
+import authContext from '../../../../context/authContext';
 
 const Buttons = () => {
   const { user, isLoading } = useContext(authContext);
 
   return (
     <div className="flex shrink-0 items-center gap-2">
-
       {/* Cart */}
       <NavLink
         to="/cart"
@@ -18,8 +16,8 @@ const Buttons = () => {
         className={({ isActive }) =>
           `flex size-10 shrink-0 items-center justify-center rounded-lg border transition-all duration-200 focus-visible:outline-2 focus-visible:outline-purple-500 ${
             isActive
-              ? "border-purple-800/50 bg-purple-500/10 text-purple-400"
-              : "border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-purple-500/50 hover:text-purple-400"
+              ? 'border-purple-800/50 bg-purple-500/10 text-purple-400'
+              : 'border-zinc-800 bg-zinc-900 text-zinc-400 hover:border-purple-500/50 hover:text-purple-400'
           }`
         }
       >
@@ -52,9 +50,7 @@ const Buttons = () => {
         className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-sm font-medium text-zinc-300 transition-colors duration-200 hover:border-purple-500/50 hover:text-purple-400 focus-visible:outline-2 focus-visible:outline-purple-500 sm:h-10 sm:w-auto sm:px-4"
       >
         <IoCall className="text-lg sm:hidden" />
-        <span className="hidden sm:block text-nowrap">
-          تماس با ما
-        </span>
+        <span className="hidden sm:block text-nowrap">تماس با ما</span>
       </Link>
     </div>
   );

@@ -1,23 +1,23 @@
-import axios from "axios";
-import { toast } from "sonner";
+import axios from 'axios';
+import { toast } from 'sonner';
 
 const api = axios.create({
-  baseURL: "https://shopino.pachim.run/v1",
+  baseURL: 'https://shopino.pachim.run/v1',
   withCredentials: true,
-  // timeout: 5000,
+  timeout: 30000,
 });
 
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     switch (error.code) {
-      case "ECONNABORTED": {
-        toast.error("درخواست بیش از حد طول کشید");
+      case 'ECONNABORTED': {
+        toast.error('درخواست بیش از حد طول کشید');
         break;
       }
 
-      case "ERR_NETWORK": {
-        toast.error("مشکلی در ارتباط وجود دارد");
+      case 'ERR_NETWORK': {
+        toast.error('مشکلی در ارتباط وجود دارد');
         break;
       }
 

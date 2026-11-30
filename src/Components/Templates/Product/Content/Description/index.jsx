@@ -1,14 +1,18 @@
-import React from "react";
-import { LONG_TEXT } from "../../../../../lib/constants";
-import FullReadContainer from "./Fragments/FullReadContainer";
+import React, { useState } from 'react';
+import { LONG_TEXT } from '../../../../../lib/constants';
+import FullReadContainer from './Fragments/FullReadContainer';
 
 const Description = () => {
-  return (
-    <div className="space-y-8">
-      <h4 className="text-lg text-zinc-700 font-black">توضیحات محصول</h4>
+  const [isOpen, setIsOpen] = useState(false);
 
-      <FullReadContainer isOpen={false} onToggle={() => {}}>
-        <div className="text-sm text-justify text-zinc-700 font-normal">
+  return (
+    <div className="space-y-5">
+      <h4 className="border-r-2 border-purple-500 pr-3 text-lg font-bold text-zinc-100">
+        توضیحات محصول
+      </h4>
+
+      <FullReadContainer isOpen={isOpen} onToggle={() => setIsOpen((prev) => !prev)}>
+        <div className="text-justify text-sm font-normal leading-8 text-zinc-400">
           {LONG_TEXT}
           <br />
           <br />

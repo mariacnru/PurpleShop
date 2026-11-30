@@ -1,25 +1,25 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState } from 'react';
 import {
   createSubcategory,
   getAllCategories,
   getAllSubcategories,
-} from "../../services/category.service";
-import { toast } from "sonner";
+} from '../../services/category.service';
+import { toast } from 'sonner';
 
 const initialFormValues = {
-  title: "",
-  slug: "",
-  parent: "",
-  description: "",
+  title: '',
+  slug: '',
+  parent: '',
+  description: '',
   filters: [],
 };
 
 const emptyFilter = {
-  name: "",
-  description: "",
-  slug: "",
-  type: "radio",
-  optionsText: "",
+  name: '',
+  description: '',
+  slug: '',
+  type: 'radio',
+  optionsText: '',
   required: false,
 };
 
@@ -34,7 +34,7 @@ const useCreateSubCategory = (onClose) => {
       const response = await getAllCategories();
       setParentCategories(response.data.categories);
     } catch (error) {
-      toast.error("دریافت دسته‌بندی‌ها ناموفق بود");
+      toast.error('دریافت دسته‌بندی‌ها ناموفق بود');
     }
   };
 
@@ -93,7 +93,7 @@ const useCreateSubCategory = (onClose) => {
         type: filter.type,
 
         options: filter.optionsText
-          .split(",")
+          .split(',')
           .map((item) => item.trim())
           .filter(Boolean),
 
@@ -106,15 +106,17 @@ const useCreateSubCategory = (onClose) => {
 
       const response = await createSubcategory(payload);
 
-      toast.success(response.data.message || "دسته‌بندی با موفقیت ایجاد شد");
+      toast.success(response.data.message || 'دسته‌بندی با موفقیت ایجاد شد');
 
       setFormValues({ ...initialFormValues });
       onClose();
       window.location.reload();
     } catch (error) {
-      console.log("Create subcategory error:", error.response?.data || error);
+      console.log('Create subcategory error:', error.response?.data || error);
+      console.log(error.response?.data.error);
 
-      toast.error(error.response?.data?.message || "خطا در ایجاد دسته‌بندی");
+      toast.error(error.response?.data?.message || 'خطا در ایجاد دسته‌بندی');
+      toast.error(error.response?.data?.error);
     } finally {
       setIsLoading(false);
     }

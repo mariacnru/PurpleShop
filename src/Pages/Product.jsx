@@ -39,9 +39,9 @@ const ProductPage = () => {
 
         <Description />
 
-        <RelatedProducts />
+        {/* <RelatedProducts /> */}
 
-        <ProductComments />
+        <ProductComments product={product} />
       </section>
 
       {/* Sidebar */}

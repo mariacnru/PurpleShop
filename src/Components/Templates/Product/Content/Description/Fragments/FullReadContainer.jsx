@@ -1,33 +1,33 @@
-import { FaEye, FaEyeSlash } from "react-icons/fa6";
+import { FaEye, FaEyeSlash } from 'react-icons/fa6';
 
 const FullReadContainer = ({ children, isOpen, onToggle }) => {
-  const dynamicStyles = isOpen ? "h-full" : "h-40 overflow-hidden";
+  const dynamicStyles = isOpen ? 'max-h-none' : 'max-h-40 overflow-hidden';
 
   return (
     <div
       id="product-description"
-      className={`transition-all duration-150 relative ${dynamicStyles}`}
+      className={`relative transition-all duration-300 ${dynamicStyles}`}
     >
       {children}
 
       {isOpen ? (
-        <div className="flex items-center mt-10 justify-end">
+        <div className="mt-5 flex justify-end">
           <button
             onClick={onToggle}
-            className="px-3 py-1.5 text-xs bg-zinc-700 text-white flex-center gap-2 ring-zinc-500/50 focus-within:ring-4!"
+            className="flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs text-zinc-300 transition hover:border-purple-500/50 hover:bg-purple-500/10 hover:text-purple-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
           >
             <FaEyeSlash />
-            <span>خلاصه سازی</span>
+            <span>خلاصه‌سازی</span>
           </button>
         </div>
       ) : (
-        <div className="absolute transition-all duration-150 size-full bottom-0 right-0 bg-linear-to-t from-white from-50% flex items-end justify-center pb-5">
+        <div className="absolute bottom-0 right-0 flex size-full items-end justify-center bg-linear-to-t from-zinc-950 via-zinc-950/90 to-transparent pb-4">
           <button
             onClick={onToggle}
-            className="px-3 py-1.5 bg-zinc-700 text-white flex-center gap-2 ring-zinc-500/50 focus-within:ring-4!"
+            className="flex items-center gap-2 rounded-lg border border-purple-500/30 bg-zinc-900 px-4 py-2 text-xs font-medium text-purple-400 shadow-lg shadow-purple-950/20 transition hover:border-purple-500 hover:bg-purple-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
           >
             <FaEye />
-            <span className="text-xs">خواندن کامل</span>
+            <span>خواندن کامل</span>
           </button>
         </div>
       )}

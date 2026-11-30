@@ -1,11 +1,5 @@
-import React from "react";
-
 const Message = ({ message }) => {
-  return (
-    <div className="text-sm line-clamp-4 font-medium text-zinc-600 text-justify ps-12">
-      {message}
-    </div>
-  );
+  return <p className="text-sm font-light leading-8 text-zinc-400 wrap-break-word">{message}</p>;
 };
 
 export default Message;

@@ -3,6 +3,8 @@ import { getAllCategories } from '../../../services/category.service';
 import { getProductById, updateProduct } from '../../../services/product.service';
 import { toast } from 'sonner';
 import useProducts from '../../../lib/Hooks/useProducts';
+import Footer from './components/Footer';
+import Header from './components/Header';
 
 const flattenCategories = (categories = []) => {
   return categories.flatMap((category) => [
@@ -155,20 +157,7 @@ const EditProductForm = ({ product, isOpen, setIsOpnen }) => {
         className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl shadow-black/40"
       >
         {/* هدر مودال */}
-        <div className="flex shrink-0 items-center justify-between border-b border-zinc-800 bg-zinc-900/80 px-4 py-2">
-          <div>
-            <h3 className="font-semibold text-zinc-100">فرم ویرایش اطلاعات محصول</h3>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setIsOpnen(false)}
-            aria-label="بستن"
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-2xl text-zinc-400 transition hover:bg-zinc-800 hover:text-white"
-          >
-            ×
-          </button>
-        </div>
+        <Header setIsOpnen={setIsOpnen} />
 
         <div className="modal-scrollbar min-h-0 flex-1 space-y-8 overflow-y-auto p-5 sm:p-6">
           {/* اطلاعات محصول */}
@@ -429,7 +418,7 @@ const EditProductForm = ({ product, isOpen, setIsOpnen }) => {
                     className="overflow-hidden rounded-lg border border-zinc-800 bg-zinc-900"
                   >
                     <img
-                      src={image}
+                      src={`https://shopino.pachim.run/images/products/${product?.images[0]}`}
                       alt={`${form.name} - تصویر ${index + 1}`}
                       className="h-32 w-full object-cover"
                     />
@@ -441,26 +430,7 @@ const EditProductForm = ({ product, isOpen, setIsOpnen }) => {
         </div>
 
         {/* فوتر ثابت مودال */}
-        <div className="flex shrink-0 justify-end gap-3 border-t border-zinc-800 bg-zinc-900/80 px-6 py-4">
-          <button
-            type="button"
-            onClick={() => {
-              setIsOpnen(false);
-              console.log('close modal');
-            }}
-            className="rounded-lg border border-zinc-700 px-4 py-2 text-sm text-zinc-300 transition hover:bg-zinc-800"
-          >
-            انصراف
-          </button>
-
-          <button
-            type="button"
-            onClick={handleSubmit}
-            className="rounded-lg border border-purple-400/20 bg-purple-500/15 px-5 py-2 text-sm font-medium text-purple-300 transition hover:bg-purple-500/25"
-          >
-            ذخیره اطلاعات فرم
-          </button>
-        </div>
+        <Footer setIsOpnen={setIsOpnen} handleSubmit={handleSubmit} />
       </div>
     </div>
   );

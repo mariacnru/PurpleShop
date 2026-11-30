@@ -9,7 +9,7 @@ import {
 
 const Sidebar = ({ name, images, sellers }) => {
   return (
-    <aside className="sticky top-5 col-span-2 h-max w-full rounded-xl border border-zinc-800 bg-zinc-950 p-4 shadow-lg shadow-purple-950/10 space-y-4">
+    <aside className="sticky top-15 col-span-2 h-max w-full rounded-xl border border-zinc-800 bg-zinc-950 p-4 shadow-lg shadow-purple-950/10 space-y-4">
       {/* Product */}
       <div className="flex items-center gap-3">
         <div className="size-14 shrink-0 rounded-lg bg-zinc-900 p-1">

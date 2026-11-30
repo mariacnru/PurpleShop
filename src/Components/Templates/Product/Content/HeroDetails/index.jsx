@@ -3,8 +3,6 @@ import ProductVariants from './Fragments/ProductVariants';
 import UsefulButtons from './Fragments/UsefulButtons';
 
 const HeroDetails = ({ name, description, customFields, images }) => {
-
-
   return (
     <section id="product-hero-details">
       <div className="col-span-6 w-full">
@@ -32,7 +30,7 @@ const HeroDetails = ({ name, description, customFields, images }) => {
               {/* <ProductColors /> */}
             </div>
 
-            <ProductVariants {...customFields} />
+            <ProductVariants fields={customFields} />
           </div>
         </div>
       </div>

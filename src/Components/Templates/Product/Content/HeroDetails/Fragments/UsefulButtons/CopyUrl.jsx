@@ -23,7 +23,7 @@ const CopyUrl = () => {
     <Tooltip text={isCopied ? "با موفقیت کپی شد" : "اشتراک گذاری"}>
       <button
         onClick={copyUrl}
-        className="cursor-pointer size-8 text-sm hover:*:text-lg *:duration-150 *:transition-all active:*:text-sm flex-center border border-neutral-300 rounded-lg text-zinc-700"
+        className="cursor-pointer size-8 text-sm hover:*:text-lg *:duration-150 *:transition-all active:*:text-sm flex-center border border-zinc-700 rounded-lg text-zinc-700"
       >
         <FaShare />
       </button>

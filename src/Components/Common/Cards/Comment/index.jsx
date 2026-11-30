@@ -1,15 +1,19 @@
-import { LOREM_TEXT } from "../../../../lib/constants";
-import Message from "./Fragments/Message";
-import UserProfile from "./Fragments/UserProfile";
+import toPersianDate from '../../../../lib/helpers/date';
+import Message from './Fragments/Message';
+import UserProfile from './Fragments/UserProfile';
 
-const Comment = () => {
+const Comment = ({ content, createdAt, user }) => {
   return (
-    <article className="p-4 space-y-3 rounded-lg border border-zinc-200 py-6">
-      <div className="flex-between">
-        <UserProfile />
-        <div className="text-xs text-zinc-400">1405/07/24</div>
+    <article className="space-y-4 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 transition-colors hover:border-zinc-700">
+      <div className="flex items-center justify-between gap-3">
+        <UserProfile userInfo={user} />
+
+        <time className="shrink-0 text-[11px] text-zinc-500">{createdAt}</time>
       </div>
-      <Message message={LOREM_TEXT} />
+
+      <div className="h-px bg-zinc-800" />
+
+      <Message message={content} />
     </article>
   );
 };
