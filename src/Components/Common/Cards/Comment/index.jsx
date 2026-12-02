@@ -8,7 +8,9 @@ const Comment = ({ content, createdAt, user }) => {
       <div className="flex items-center justify-between gap-3">
         <UserProfile userInfo={user} />
 
-        <time className="shrink-0 text-[11px] text-zinc-500">{createdAt}</time>
+        <time className="shrink-0 text-[11px] text-zinc-500">
+          {new Intl.DateTimeFormat('fa-IR').format(new Date(createdAt))}
+        </time>
       </div>
 
       <div className="h-px bg-zinc-800" />

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { getComments } from '../../services/commets.service';
 
-const useProductComments = (productId) => {
+export const useProductComments = (productId) => {
   const [comments, setComments] = useState([]);
   const [nextCursor, setNextCursor] = useState(null);
   const [hasNextPage, setHasNextPage] = useState(false);
