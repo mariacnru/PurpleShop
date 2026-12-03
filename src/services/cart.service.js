@@ -6,7 +6,7 @@ export const addToServerCart = async (body) => {
   return data;
 };
 
-export const getCart = async () => {
+export const getServerCart = async () => {
   const { data } = await api.get("/cart");
 
   return data;

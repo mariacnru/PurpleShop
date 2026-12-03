@@ -46,7 +46,7 @@ const ProductPage = () => {
 
       {/* Sidebar */}
       <div className="min-w-0 lg:col-span-2">
-        <Sidebar {...product} />
+        <Sidebar product={product} />
       </div>
     </main>
   );

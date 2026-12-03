@@ -1,4 +1,4 @@
-const GUEST_CART_KEY = "guest_cart";
+const GUEST_CART_KEY = 'guest_cart';
 
 export const getGuestCartItems = () => {
   try {
@@ -17,20 +17,10 @@ export const saveGuestCartItems = (items) => {
 export const isSameCartItem = (item, productId, sellerId) =>
   item.productId === productId && item.sellerId === sellerId;
 
-export const addGuestCartItem = ({
-  productId,
-  sellerId,
-  quantity,
-  name,
-  slug,
-  image,
-  price,
-}) => {
+export const addGuestCartItem = ({ productId, sellerId, quantity, name, slug, image, price }) => {
   const items = getGuestCartItems();
 
-  const existing = items.find((item) =>
-    isSameCartItem(item, productId, sellerId),
-  );
+  const existing = items.find((item) => isSameCartItem(item, productId, sellerId));
 
   let updatedItems;
 
@@ -41,13 +31,11 @@ export const addGuestCartItem = ({
         : item,
     );
   } else {
-    updatedItems = [
-      ...items,
-      { productId, sellerId, quantity, name, slug, image, price },
-    ];
+    updatedItems = [...items, { productId, sellerId, quantity, name, slug, image, price }];
   }
 
-  saveGuestCartItems(updatedItems);
+  const newItems = saveGuestCartItems(updatedItems);
+  return newItems;
 };
 
 export const updateGuestCartItem = (productId, sellerId, quantity) => {
@@ -57,9 +45,7 @@ export const updateGuestCartItem = (productId, sellerId, quantity) => {
     quantity <= 0
       ? items.filter((item) => !isSameCartItem(item, productId, sellerId))
       : items.map((item) =>
-          isSameCartItem(item, productId, sellerId)
-            ? { ...item, quantity }
-            : item,
+          isSameCartItem(item, productId, sellerId) ? { ...item, quantity } : item,
         );
 
   saveGuestCartItems(updatedItems);
@@ -68,9 +54,7 @@ export const updateGuestCartItem = (productId, sellerId, quantity) => {
 export const removeGuestCartItem = (productId, sellerId) => {
   const items = getGuestCartItems();
 
-  const updatedItems = items.filter(
-    (item) => !isSameCartItem(item, productId, sellerId),
-  );
+  const updatedItems = items.filter((item) => !isSameCartItem(item, productId, sellerId));
 
   return saveGuestCartItems(updatedItems);
 };

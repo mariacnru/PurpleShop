@@ -1,13 +1,23 @@
-import { useContext, useEffect, useState } from "react";
-import { toast } from "sonner";
+import { useContext, useEffect, useState } from 'react';
+import { toast } from 'sonner';
+
 import {
   addGuestCartItem,
   getGuestCartItems,
   removeGuestCartItem,
-} from "../lib/helpers/guestCart";
-import { addToServerCart, getServerCart } from "../services/cart.service";
-import authContext from "./authContext";
-import CartContext from "./CartContext";
+  clearGuestCart,
+  updateGuestCartItem,
+} from './../lib/helpers/guestCert';
+
+import {
+  addToServerCart,
+  getServerCart,
+  updateServerCartItem,
+  removeServerCartItem,
+} from '../services/cart.service';
+
+import authContext from './authContext';
+import CartContext from './CartContext';
 
 const CartProvider = ({ children }) => {
   const { user, isLoading: authIsLoading } = useContext(authContext);
@@ -15,42 +25,74 @@ const CartProvider = ({ children }) => {
   const [items, setItems] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
+  // دریافت سبد خرید از سرور
   const fetchServerCart = async () => {
     try {
       const response = await getServerCart();
-      const cart = response?.data?.cart;
+      const cart = response?.data?.cart?.items;
 
-      setItems(cart);
+      setItems(cart?.items || []);
     } catch (err) {
       if (err?.response?.status === 404) {
         setItems([]);
       } else {
-        toast.error("خطا در دریافت سبد خرید");
+        toast.error('خطا در دریافت سبد خرید');
       }
     }
   };
 
-  const mergeGuestCartIntoServer = async () => {};
+  // انتقال سبد خرید مهمان به حساب کاربری
+  const mergeGuestCartIntoServer = async () => {
+    const guestCart = getGuestCartItems();
 
+    if (!guestCart.length) return;
+
+    const failedItems = [];
+
+    for (const item of guestCart) {
+      try {
+        await addToServerCart({
+          productId: item.productId,
+          sellerId: item.sellerId,
+          quantity: item.quantity,
+        });
+      } catch {
+        failedItems.push(item);
+      }
+    }
+
+    if (failedItems.length === 0) {
+      clearGuestCart();
+    } else {
+      localStorage.setItem('guestCart', JSON.stringify(failedItems));
+
+      toast.error(`${failedItems.length} مورد از سبد قبلی شما اضافه نشد`);
+    }
+  };
+
+  // همگام‌سازی سبد خرید با وضعیت احراز هویت
   useEffect(() => {
-    if (authIsLoading) true;
+    if (authIsLoading) return;
 
     const syncCart = async () => {
       setIsLoading(true);
 
-      if (user) {
-        await mergeGuestCartIntoServer();
-        await fetchServerCart;
-      } else {
-        setItems(getGuestCartItems());
+      try {
+        if (user) {
+          await mergeGuestCartIntoServer();
+          await fetchServerCart();
+        } else {
+          setItems(getGuestCartItems());
+        }
+      } finally {
+        setIsLoading(false);
       }
-
-      setIsLoading(false);
     };
 
     syncCart();
   }, [user, authIsLoading]);
 
+  // افزودن محصول به سبد خرید
   const addItem = async (item) => {
     if (user) {
       try {
@@ -61,30 +103,54 @@ const CartProvider = ({ children }) => {
         });
 
         setItems(response?.data?.cart?.items || []);
+        console.log(items);
       } catch (err) {
-        toast.error("خطا در افزودن به سبد خرید");
+        toast.error('خطا در افزودن به سبد خرید');
       }
     } else {
       setItems(addGuestCartItem(item));
     }
   };
 
-  const updateItem = () => {};
+  // بروزرسانی تعداد محصول
+  const updateItem = async (productId, sellerId, quantity) => {
+    if (user) {
+      try {
+        const response = await updateServerCartItem({
+          productId,
+          sellerId,
+          quantity,
+        });
 
+        setItems(response?.data?.cart?.items || []);
+      } catch (err) {
+        toast.error('خطا در بروزرسانی سبد خرید');
+      }
+    } else {
+      setItems(updateGuestCartItem(productId, sellerId, quantity));
+    }
+  };
+
+  // حذف محصول از سبد خرید
   const removeItem = async (productId, sellerId) => {
     if (user) {
       try {
-        const response = await removeServerCartItem({ productId, sellerId });
+        const response = await removeServerCartItem({
+          productId,
+          sellerId,
+        });
+
         setItems(response?.data?.cart?.items || []);
       } catch (err) {
-        toast.error("خطادر حذف محصول از سبد");
+        toast.error('خطا در حذف محصول از سبد خرید');
       }
     } else {
       setItems(removeGuestCartItem(productId, sellerId));
     }
   };
 
-  const itemsCount = 0;
+  // تعداد کل محصولات
+  const itemsCount = items.reduce((sum, item) => sum + (item.quantity || 0), 0);
 
   const value = {
     items,

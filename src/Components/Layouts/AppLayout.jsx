@@ -1,24 +1,27 @@
-import { Outlet } from "react-router";
-import Footer from "../Common/Footer";
-import Header from "../Common/Header";
-import { Toaster } from "sonner";
-import AuthProvider from "../../context/AuthProvider";
+import { Outlet } from 'react-router';
+import Footer from '../Common/Footer';
+import Header from '../Common/Header';
+import { Toaster } from 'sonner';
+import AuthProvider from '../../context/AuthProvider';
+import CartProvider from '../../context/CartProvider';
 
 const AppLayout = () => {
   return (
-      <AuthProvider>
+    <AuthProvider>
+      <CartProvider>
         <Toaster
           position="top-left"
           toastOptions={{
             style: {
-              fontFamily: "IRANSansX",
+              fontFamily: 'IRANSansX',
             },
           }}
         />
         <Header />
         <Outlet />
         <Footer />
-      </AuthProvider>
+      </CartProvider>
+    </AuthProvider>
   );
 };
 
