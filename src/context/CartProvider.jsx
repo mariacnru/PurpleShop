@@ -7,6 +7,7 @@ import {
   removeGuestCartItem,
   clearGuestCart,
   updateGuestCartItem,
+  saveGuestCartItems,
 } from './../lib/helpers/guestCert';
 
 import {
@@ -19,6 +20,18 @@ import {
 import authContext from './authContext';
 import CartContext from './CartContext';
 
+// یکسان‌سازی ساختار محصولات دریافتی از سرور
+const normalizeServerItem = (item) => ({
+  productId: item.product?._id,
+  sellerId: item.seller?._id,
+  quantity: item.quantity,
+  name: item.product?.name,
+  slug: item.product?.slug,
+  image: item.product?.images?.[0] || '',
+  price: item.discountedPrice ?? item.originalPrice,
+});
+
+// Cart Provider
 const CartProvider = ({ children }) => {
   const { user, isLoading: authIsLoading } = useContext(authContext);
 
@@ -29,14 +42,16 @@ const CartProvider = ({ children }) => {
   const fetchServerCart = async () => {
     try {
       const response = await getServerCart();
-      const cart = response?.data?.cart?.items;
 
-      setItems(cart?.items || []);
+      const cartItems = response?.data?.cart?.items || [];
+
+      setItems(cartItems.map(normalizeServerItem));
     } catch (err) {
       if (err?.response?.status === 404) {
         setItems([]);
       } else {
         toast.error('خطا در دریافت سبد خرید');
+        setItems([]);
       }
     }
   };
@@ -64,7 +79,7 @@ const CartProvider = ({ children }) => {
     if (failedItems.length === 0) {
       clearGuestCart();
     } else {
-      localStorage.setItem('guestCart', JSON.stringify(failedItems));
+      saveGuestCartItems(failedItems);
 
       toast.error(`${failedItems.length} مورد از سبد قبلی شما اضافه نشد`);
     }
@@ -102,8 +117,9 @@ const CartProvider = ({ children }) => {
           quantity: item.quantity,
         });
 
-        setItems(response?.data?.cart?.items || []);
-        console.log(items);
+        const cartItems = response?.data?.cart?.items || [];
+
+        setItems(cartItems.map(normalizeServerItem));
       } catch (err) {
         toast.error('خطا در افزودن به سبد خرید');
       }
@@ -122,7 +138,9 @@ const CartProvider = ({ children }) => {
           quantity,
         });
 
-        setItems(response?.data?.cart?.items || []);
+        const cartItems = response?.data?.cart?.items || [];
+
+        setItems(cartItems.map(normalizeServerItem));
       } catch (err) {
         toast.error('خطا در بروزرسانی سبد خرید');
       }
@@ -140,7 +158,9 @@ const CartProvider = ({ children }) => {
           sellerId,
         });
 
-        setItems(response?.data?.cart?.items || []);
+        const cartItems = response?.data?.cart?.items || [];
+
+        setItems(cartItems.map(normalizeServerItem));
       } catch (err) {
         toast.error('خطا در حذف محصول از سبد خرید');
       }
@@ -149,8 +169,24 @@ const CartProvider = ({ children }) => {
     }
   };
 
+  const clearCart = async () => {
+    if (user) {
+      try {
+        for (const item of items) {
+          await removeServerCartItem({ productId: item.productId, sellerId: item.sellerId });
+        }
+
+        await fetchServerCart();
+      } catch (error) {
+        toast.error('خطا در خالی کردن سبد خرید');
+      }
+    } else {
+      setItems(clearGuestCart());
+    }
+  };
+
   // تعداد کل محصولات
-  const itemsCount = items.reduce((sum, item) => sum + (item.quantity || 0), 0);
+  const itemsCount = items.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
 
   const value = {
     items,
@@ -159,6 +195,7 @@ const CartProvider = ({ children }) => {
     addItem,
     updateItem,
     removeItem,
+    clearCart,
   };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

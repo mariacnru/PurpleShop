@@ -19,7 +19,7 @@ export function EmptyBasket() {
         </div>
 
         {/* Empty Basket */}
-        <div className="flex min-h-[420px] flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-900/70 p-8 text-center backdrop-blur-sm sm:p-12">
+        <div className="flex min-h-105 flex-col items-center justify-center rounded-2xl border border-zinc-800 bg-zinc-900/70 p-8 text-center backdrop-blur-sm sm:p-12">
           {/* Icon */}
           <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-full border border-purple-500/20 bg-purple-500/10">
             <FaShoppingBasket className="text-4xl text-purple-400" />
