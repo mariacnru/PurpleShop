@@ -20,6 +20,7 @@ import ModeratorProducts from '../Pages/Dashboard/moderator/products/Page.jsx';
 import ModeratorUsers from '../Pages/Dashboard/moderator/users/Page.jsx';
 import Index from '../Components/Templates/Dashboard/Templates/moderator/Categories/Index.jsx';
 import CmsSkeleton from './../Components/Layouts/CmsSkeleton.jsx';
+import CheckoutPage from '../Pages/CheckoutPage.jsx';
 
 const router = createBrowserRouter([
   {
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
       { path: 'about-us', element: <AboutUSPage /> },
       { path: 'contact-us', element: <ContactUSPage /> },
       { path: 'cart', element: <CartPage /> },
+      { path: 'checkout', element: <CheckoutPage /> },
       { path: 'product/:productSlug', element: <ProductPage /> },
       { path: 'blog/:blogID', element: <BlogPage /> },
 

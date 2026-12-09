@@ -1,35 +1,35 @@
-import React from 'react';
+import { useContext, useState } from 'react';
+import CartContext from '../../../../../../context/CartContext';
+import Entity from './Elements/Entity';
 import Title from './Elements/Title';
 import Variants from './Elements/Variants';
-import Entity from './Elements/Entity';
+import {formatPrice} from '../../../../../../lib/helpers/price';
 
-const CartProduct = ({ product, onQuantityChange }) => {
-  console.log(product);
+const CartProduct = ({ sellerId, productId, image, name, slug, quantity, price, stock }) => {
+  const { updateItem } = useContext(CartContext);
+  const [isUpdating, setIsUpdating] = useState(false);
 
-  if (!product) return null;
+  console.log('sellerId', sellerId);
+  console.log('productId', productId);
+  console.log('image', image);
+  console.log('name', name);
+  console.log('slug', slug);
+  console.log('quantity', quantity);
+  console.log('price', price);
+  console.log('stock', stock);
 
-  const handleQuantityChange = async (newQuantity) => {
-    if (newQuantity <= 0) return;
+  const handleQuantituChange = async (newQuantity) => {
+    if (newQuantity < 0) return;
 
-    // if(product)
+    setIsUpdating(true);
+
+    try {
+      await updateItem(productId, sellerId, newQuantity);
+    } catch {
+    } finally {
+      setIsUpdating(false);
+    }
   };
-
-  // Product Information
-  const { name, description, image, price, originalPrice, discount, sellerName, stock } = product;
-
-  // Cart Information
-  const quantity = Number(product.quantity) || 1;
-
-  const currentPrice = Number(price) || 0;
-  const initialPrice = Number(originalPrice ?? price) || 0;
-  const discountPercent = Number(discount) || 0;
-
-  // Total Price
-  const totalPrice = currentPrice * quantity;
-  const totalOriginalPrice = initialPrice * quantity;
-
-  // Format Price
-  const formatPrice = (value) => Number(value).toLocaleString('fa-IR');
 
   return (
     <article className="w-full rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 transition-all duration-300 hover:border-purple-500/30 sm:p-6">
@@ -38,23 +38,13 @@ const CartProduct = ({ product, onQuantityChange }) => {
         <div className="flex flex-col justify-between gap-5">
           <div className="space-y-3">
             <Title text={name} />
-
-            {description && (
-              <p className="line-clamp-2 text-xs leading-6 text-zinc-500">{description}</p>
-            )}
           </div>
 
-          <Variants sellerName={sellerName} stock={stock} />
+          <Variants sellerName={sellerId} stock={stock} />
         </div>
 
         {/* Product Image */}
         <div className="relative flex-center min-h-40 overflow-hidden rounded-xl bg-zinc-800/50 p-4">
-          {discountPercent > 0 && (
-            <span className="absolute right-3 top-3 rounded-lg bg-red-500/10 px-2.5 py-1 text-xs font-bold text-red-400">
-              {formatPrice(discountPercent)}٪ تخفیف
-            </span>
-          )}
-
           {image && (
             <img
               src={
@@ -76,25 +66,21 @@ const CartProduct = ({ product, onQuantityChange }) => {
       {/* Product Footer */}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-950/70 px-4 py-4 sm:px-6">
         {/* Quantity */}
-        <Entity count={quantity} onCountChange={onQuantityChange} />
+        <Entity isUpdating={isUpdating} count={quantity} onCountChange={handleQuantituChange} />
 
         {/* Product Price */}
         <div className="space-y-1 text-left">
-          {initialPrice > currentPrice && (
-            <p className="text-xs text-zinc-500 line-through">
-              {formatPrice(totalOriginalPrice)} تومان
-            </p>
-          )}
-
           <div className="flex items-center gap-2 text-purple-400">
+            <span className="text-xs text-zinc-400">قیمت کل</span>
+
             <strong className="text-lg font-bold tabular-nums sm:text-xl">
-              {formatPrice(totalPrice)}
+              {formatPrice(price * quantity)}
             </strong>
 
             <span className="text-xs text-zinc-400">تومان</span>
           </div>
 
-          <p className="text-[11px] text-zinc-500">قیمت برای {formatPrice(quantity)} عدد</p>
+          <p className="text-[11px] text-zinc-500">قیمت برای {quantity} عدد</p>
         </div>
       </div>
     </article>

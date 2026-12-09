@@ -8,8 +8,6 @@ import cartContext from '../context/CartContext';
 
 const CartPage = () => {
   const { items, isLoading, itemsCount, clearCart } = useContext(cartContext);
-  console.log(items);
-  console.log(itemsCount);
 
   if (isLoading) {
     return <div>درحال بارگذاری سبد خرید...</div>;
@@ -38,7 +36,7 @@ const CartPage = () => {
         {/* Products */}
         <div id="cart-products-container" className="mt-5 space-y-4">
           {items.map((product) => (
-            <CartProduct key={product._id} product={product} />
+            <CartProduct key={product._id} {...product} />
           ))}
         </div>
       </div>

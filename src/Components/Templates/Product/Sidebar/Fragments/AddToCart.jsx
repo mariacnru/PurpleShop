@@ -33,6 +33,8 @@ const AddToCart = ({ productId, sellerId, name, slug, image, price, stock }) => 
 
       toast.success('محصول به سبد شما اضافه شد');
     } catch (err) {
+      console.log(err);
+
       toast.error('مشکلی در اضافه کردن محصول وجود دارد');
     } finally {
       setIsSubmitting(false);
@@ -46,7 +48,7 @@ const AddToCart = ({ productId, sellerId, name, slug, image, price, stock }) => 
       className="flex w-full items-center justify-center gap-2 rounded-lg bg-purple-600 py-3 text-xs font-semibold text-white transition hover:bg-purple-500 active:scale-[0.98] disabled:bg-purple-400"
     >
       <TbShoppingCart className="size-4" />
-      افزودن به سبد خرید
+      {isSubmitting ? 'در حال افزودن به سبد خرید...' : 'افزودن به سبد خرید'}
     </button>
   );
 };
