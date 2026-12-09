@@ -22,6 +22,8 @@ import Index from '../Components/Templates/Dashboard/Templates/moderator/Categor
 import CmsSkeleton from './../Components/Layouts/CmsSkeleton.jsx';
 import CheckoutPage from '../Pages/CheckoutPage.jsx';
 
+import CustomerDashboardLayout from './../Components/Layouts/CustomerDashboardLayout.jsx';
+
 const router = createBrowserRouter([
   {
     path: '/',
@@ -76,6 +78,28 @@ const router = createBrowserRouter([
           { path: 'categories', element: <Index /> },
         ],
       },
+    ],
+  },
+
+  {
+    path: '/customer-dashboard',
+    element: <CustomerDashboardLayout />,
+    // loader: async () => {
+    //   try {
+    //     const { data } = await AuthService.getMe();
+    //     return data.user;
+    //   } catch (error) {
+    //     return redirect('/auth');
+    //   }
+    // },
+    children: [
+      { index: true, element: <div>Dashboard Overview</div> },
+      { path: 'profile', element: <div>Profile Page</div> },
+      { path: 'addresses', element: <div>Addresses Page</div> },
+      { path: 'orders', element: <div>Orders Page</div> },
+      { path: 'comments', element: <div>Comments Page</div> },
+      { path: 'notifications', element: <div>Notifications Page</div> },
+      { path: 'notes', element: <div>Notes Page</div> },
     ],
   },
 ]);
